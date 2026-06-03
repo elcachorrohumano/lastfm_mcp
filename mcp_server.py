@@ -1087,7 +1087,8 @@ async def get_user_loved_tracks(
     except Exception as e:
         return f"Error getting user loved tracks: {str(e)}"
 
-if __name__ == "__main__":
+def main() -> None:
+    """Console-script entry point: run the MCP server over stdio."""
     try:
         mcp.run()
     except KeyboardInterrupt:
@@ -1095,3 +1096,7 @@ if __name__ == "__main__":
     except Exception as e:
         logger.error(f"Server error: {e}")
         sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
